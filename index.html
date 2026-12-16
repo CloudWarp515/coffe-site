@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЗЕРНО И ПАР — Спешелти кофейня</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #faf7f2; color: #2c221e; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Шапка */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: rgba(250, 247, 242, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #e6dfd5; }
+        .logo { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: #2c221e; }
+        .logo span { color: #8c5332; }
+        nav a { margin-left: 25px; font-size: 15px; color: #5c4d46; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: #8c5332; }
+
+        /* Главный экран (двухколоночный) */
+        .hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 60px 8%; min-height: 80vh; }
+        .hero-text { flex: 1; }
+        .badge { display: inline-block; background: #ede4d8; color: #8c5332; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+        .hero h1 { font-size: 46px; line-height: 1.15; margin-bottom: 20px; color: #2c221e; }
+        .hero p { font-size: 17px; color: #63554e; margin-bottom: 30px; max-width: 480px; }
+        .btn { display: inline-block; background: #8c5332; color: #fff; padding: 15px 32px; font-size: 16px; font-weight: 600; border-radius: 8px; border: none; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #704126; transform: translateY(-2px); }
+        .hero-img { flex: 1; max-width: 500px; }
+        .hero-img img { width: 100%; height: 420px; object-fit: cover; border-radius: 20px; box-shadow: 0 15px 35px rgba(44, 34, 30, 0.12); }
+
+        /* Меню */
+        .section { padding: 70px 8%; }
+        .section-title { font-size: 32px; text-align: center; margin-bottom: 10px; }
+        .section-sub { text-align: center; color: #786a63; margin-bottom: 45px; font-size: 16px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+        .menu-card { background: #ffffff; padding: 28px; border-radius: 14px; border: 1px solid #ede6dc; transition: 0.3s; }
+        .menu-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(44, 34, 30, 0.06); }
+        .menu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .menu-top h3 { font-size: 19px; }
+        .price { font-weight: 700; color: #8c5332; font-size: 18px; }
+        .menu-card p { font-size: 14px; color: #6e6059; }
+
+        /* О нас / Преимущества */
+        .info-bar { background: #f2ebe1; border-radius: 20px; padding: 45px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+        .info-item h4 { font-size: 18px; color: #8c5332; margin-bottom: 8px; }
+        .info-item p { font-size: 14px; color: #5c4d46; }
+
+        /* Подвал */
+        footer { padding: 40px 8%; text-align: center; border-top: 1px solid #e6dfd5; color: #786a63; font-size: 14px; margin-top: 40px; }
+
+        /* Окно бронирования */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(44, 34, 30, 0.6); justify-content: center; align-items: center; z-index: 200; }
+        .modal-content { background: #faf7f2; padding: 35px; border-radius: 16px; width: 90%; max-width: 400px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .close { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #888; }
+        .modal input { width: 100%; padding: 12px; margin: 8px 0 16px; background: #fff; border: 1px solid #dcd3c7; border-radius: 8px; font-size: 15px; }
+@media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 30px; }
+            .hero h1 { font-size: 34px; }
+            .hero-img img { height: 280px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ЗЕРНО <span>&</span> ПАР</div>
+        <nav>
+            <a href="#menu">Меню</a>
+            <a href="#about">О кофейне</a>
+            <a href="#contacts">Адрес</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <div class="badge">Свежая обжарка каждый день</div>
+            <h1>Уютная кофейня в самом центре города</h1>
+            <p>Варим авторский кофе на зерне 100% арабики, печём тёплые круассаны по утрам и создаём атмосферу для ваших встреч.</p>
+            <button class="btn" onclick="openModal()">Забронировать столик</button>
+        </div>
+        <div class="hero-img">
+            <img src="coffee.jpg" alt="Чашка кофе">
+        </div>
+    </section>
+
+    <section class="section" id="menu">
+        <h2 class="section-title">Хит-меню напитков</h2>
+        <p class="section-sub">Готовим на классическом или альтернативном молоке без доплаты</p>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-top">
+                    <h3>Капучино</h3>
+                    <span class="price">210 ₽</span>
+                </div>
+                <p>Классический эспрессо из бразильской арабики с нежной молочной пенкой (300 мл).</p>
+            </div>
+            <div class="menu-card">
+                <div class="menu-top">
+                    <h3>Раф Солёная карамель</h3>
+                    <span class="price">270 ₽</span>
+                </div>
+                <p>Сливочный напиток на основе эспрессо, натуральных сливок и домашней карамели.</p>
+            </div>
+            <div class="menu-card">
+                <div class="menu-top">
+                    <h3>Флэт Уайт</h3>
+                    <span class="price">240 ₽</span>
+                </div>
+                <p>Двойная порция эспрессо с тонким слоем бархатистого молока для любителей яркого вкуса.</p>
+            </div>
+            <div class="menu-card">
+                <div class="menu-top">
+                    <h3>Миндальный круассан</h3>
+                    <span class="price">190 ₽</span>
+                </div>
+                <p>Хрустящая слоёная выпечка с нежным миндальным кремом и лепестками миндаля.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="info-bar">
+            <div class="info-item">
+                <h4>Быстрый Wi-Fi</h4>
+                <p>Удобные розетки у каждого столика для работы и учёбы</p>
+            </div>
+            <div class="info-item">
+                <h4>Можно с питомцами</h4>
+                <p>Всегда рады гостям с собаками — угостим водой и лакомством</p>
+            </div>
+            <div class="info-item">
+                <h4>Скидка 15%</h4>
+                <p>На любой напиток навынос в вашу многоразовую кружку</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <p>Кофейня «ЗЕРНО & ПАР» • Ежедневно с 08:00 до 22:00 • ул. Большая Московская, 14</p>
+    </footer>
+
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 style="margin-bottom: 10px;">Бронь столика</h3>
+            <p style="font-size: 14px; color: #6e6059; margin-bottom: 15px;">Укажите имя и время, и мы подготовим для вас лучший столик.</p>
+            <input type="text" id="guestName" placeholder="Ваше имя">
+            <input type="text" id="guestTime" placeholder="На какое время и сколько гостей?">
+            <button class="btn" style="width: 100%;" onclick="sendToTg()">Забронировать в Telegram</button>
+        </div>
+    </div>
+<script>
+        function openModal() { document.getElementById('bookingModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('bookingModal').style.display = 'none'; }
+        function sendToTg() {
+            const name = document.getElementById('guestName').value;
+            const time = document.getElementById('guestTime').value;
+            if (!name || !time) { alert('Пожалуйста, заполните оба поля'); return; }
+            
+            const telegramUser = 'ваш_ник'; // Замените на свой ник без @
+            const text = encodeURIComponent('Здравствуйте! Хочу забронировать столик в кофейне.\nИмя: ' + name + '\nДетали: ' + time);
+            window.open('https://t.me' + telegramUser + '?text=' + text, '_blank');
+            closeModal();
+        }
+    </script>
+
+</body>
+</html>
