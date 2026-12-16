@@ -157,7 +157,7 @@
             const time = document.getElementById('guestTime').value;
             if (!name || !time) { alert('Пожалуйста, заполните оба поля'); return; }
             
-            const telegramUser = 'ваш_ник'; // Замените на свой ник без @
+            const telegramUser = 'Ebatvsosal'; // Замените на свой ник без @
             const text = encodeURIComponent('Здравствуйте! Хочу забронировать столик в кофейне.\nИмя: ' + name + '\nДетали: ' + time);
             window.open('https://t.me' + telegramUser + '?text=' + text, '_blank');
             closeModal();
